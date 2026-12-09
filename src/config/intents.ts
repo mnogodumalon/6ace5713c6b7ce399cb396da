@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconHexagon, IconClipboardCheck, IconDroplet, IconShoppingCart } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,10 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/neues-volk', label: { de: 'Neues Volk', en: 'New colony' }, icon: IconHexagon, description: 'Bienenvolk mit Standort und Königin anlegen' },
+  { path: '/intents/stockarbeit-erfassen', label: { de: 'Stockarbeit erfassen', en: 'Log hive work' }, icon: IconClipboardCheck, description: 'Durchsicht, Behandlung oder Fütterung eines Volks festhalten' },
+  { path: '/intents/honigernte-erfassen', label: { de: 'Honigernte erfassen', en: 'Log harvest' }, icon: IconDroplet, description: 'Ernte eines Volks mit Menge und Sorte erfassen' },
+  { path: '/intents/honig-verkaufen', label: { de: 'Honig verkaufen', en: 'Sell honey' }, icon: IconShoppingCart, description: 'Verkauf einer Honigernte mit Käufer und Preis erfassen' },
   // </custom:intents>
 ];
 
@@ -52,7 +57,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with

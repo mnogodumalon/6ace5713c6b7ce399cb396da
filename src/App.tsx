@@ -23,6 +23,11 @@ const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
+const IntentNeuesVolkPage = lazy(() => import('@/pages/intents/NeuesVolkPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentStockarbeitErfassenPage = lazy(() => import('@/pages/intents/StockarbeitErfassenPage'));
+const IntentHonigernteErfassenPage = lazy(() => import('@/pages/intents/HonigernteErfassenPage'));
+const IntentHonigVerkaufenPage = lazy(() => import('@/pages/intents/HonigVerkaufenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +123,10 @@ export default function App() {
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/neues-volk" element={<Suspense fallback={<DashboardSkeleton />}><IntentNeuesVolkPage /></Suspense>} />
+                <Route path="intents/stockarbeit-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentStockarbeitErfassenPage /></Suspense>} />
+                <Route path="intents/honigernte-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentHonigernteErfassenPage /></Suspense>} />
+                <Route path="intents/honig-verkaufen" element={<Suspense fallback={<DashboardSkeleton />}><IntentHonigVerkaufenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
