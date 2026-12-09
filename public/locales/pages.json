@@ -1,0 +1,27 @@
+{
+  "pages": {
+    "en": {
+      "Aktiv": "Active",
+      "Alle Völker sind in den letzten zwei Wochen durchgesehen worden.": "All colonies have been inspected in the last two weeks.",
+      "Alle Völker sind versorgt — {0} hat noch nicht bezahlt.": "All colonies are taken care of — {0} has not paid yet.",
+      "Alle Völker sind versorgt, alle Verkäufe bezahlt.": "All colonies are taken care of, all sales paid.",
+      "Als bezahlt markieren": "Mark as paid",
+      "Bei {0} steht eine Durchsicht an.": "An inspection is due for {0}.",
+      "Durchsicht erfassen": "Record inspection",
+      "Durchsicht fällig": "Inspection due",
+      "Ernte (kg)": "Harvest (kg)",
+      "Erstes Volk anlegen": "Create first colony",
+      "Honigernte nach Sorte": "Honey harvest by variety",
+      "Lege dein erstes Bienenvolk an.": "Create your first bee colony.",
+      "Neues Volk": "New colony",
+      "Noch kein Volk angelegt — starte mit deinem ersten Bienenvolk.": "No colony created yet — start with your first bee colony.",
+      "Noch keine Durchsicht": "No inspection yet",
+      "Offen zu kassieren": "Outstanding payments",
+      "Sorte": "Variety",
+      "Verkauf an {0} als bezahlt markiert": "Sale to {0} marked as paid",
+      "Vor {0} Tagen": "{0} days ago",
+      "{0} verschoben": "{0} moved"
+    }
+  },
+  "v": 1
+}
