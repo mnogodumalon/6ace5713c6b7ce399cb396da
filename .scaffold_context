@@ -1,7 +1,7 @@
 # Scaffold Context — Generated File Contents
 
 These files are pre-generated. Do NOT Read the pre-generated source files — their contracts and contents are in THIS file and in the key-file parts listed below.
-Key file contents (types/app.ts, livingAppsService.ts, App.tsx, Layout.tsx, hooks/libs) are in .scaffold_files_p1, .scaffold_files_p2 — Read each of them with ONE Read right after this file.
+Key file contents (types/app.ts, livingAppsService.ts, App.tsx, Layout.tsx, hooks/libs) are in .scaffold_files_p1, .scaffold_files_p2, .scaffold_files_p3 — Read each of them with ONE Read right after this file.
 EXCEPTION: DashboardOverview.tsx is NOT included here. You MUST Read it with the Read tool before Write.
 Your job: Analyze data (1-2 sentences), Read then Write DashboardOverview.tsx (once), build.
 Large custom UI blocks (a self-contained concept of ~60+ lines no widget covers) are NOT written inline: dictate the props interface in a brief, dispatch build_components (ONE call, all components), write the Overview against your own interface, and call await_components before any gate or build — see CLAUDE.md Step 1b.
@@ -14,7 +14,7 @@ index.css is pre-generated with the shared design system. Do NOT edit it.
 src/config/ai-features.ts is editable — set AI_PHOTO_SCAN['Entity'] = true to enable photo scan in dialogs.
 NEVER use Bash cat/echo/heredoc for file operations — always use Read/Write/Edit tools.
 
-Generated 220 scaffold files:
+Generated 215 scaffold files:
   - src/App.tsx
   - src/i18n/index.ts
   - src/i18n/common.ts
@@ -24,7 +24,6 @@ Generated 220 scaffold files:
   - src/types/la-widgets.d.ts
   - src/components/PageShell.tsx
   - src/pages/WorkbenchPage.tsx
-  - src/pages/DashboardOverview.tsx
   - src/pages/DashboardReady.tsx
   - src/components/DashboardStates.tsx
   - src/components/ConfirmDialog.tsx
@@ -55,11 +54,6 @@ Generated 220 scaffold files:
   - src/components/DatePicker.tsx
   - .placeholder-tasks.json
   - src/config/form-enhancements/types.ts
-  - src/config/form-enhancements/Standorte.ts
-  - src/config/form-enhancements/Bienenvoelker.ts
-  - src/config/form-enhancements/Stockarbeiten.ts
-  - src/config/form-enhancements/Honigernten.ts
-  - src/config/form-enhancements/Honigverkaeufe.ts
   - scripts/parse-formulas.mjs
   - scripts/apply-placeholders.mjs
   - src/config/intents.ts
@@ -138,6 +132,9 @@ Generated 220 scaffold files:
   - src/config/journey.ts
   - src/config/plan.ts
   - src/config/device.ts
+  - src/lib/journey/flows/StockarbeitErfassen.ts
+  - src/lib/journey/flows/HonigernteErfassen.ts
+  - src/lib/journey/flows/HonigverkaufErfassen.ts
   - src/components/public/DesignedDisplay.tsx
   - src/lib/journey/displayOrder.ts
   - src/lib/journey/refNames.ts
@@ -169,7 +166,6 @@ Generated 220 scaffold files:
   - src/lib/ai.ts
   - src/components/VersionCheck.tsx
   - src/components/AttachmentsSection.tsx
-  - src/config/ai-features.ts
   - src/lib/formatters.ts
   - src/lib/polish.ts
   - src/hooks/useDashboardData.ts
@@ -233,7 +229,6 @@ Generated 220 scaffold files:
   - src/components/EntityCrud.tsx
   - src/types/leaflet-plugins.d.ts
   - .lane-context.md
-  - src/theme/custom-colors.css
   - scripts/check-scheme.mjs
 
 ## The enrich() output contract

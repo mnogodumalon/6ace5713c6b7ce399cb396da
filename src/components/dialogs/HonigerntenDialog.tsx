@@ -360,7 +360,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="volk">{labelFor('volk')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="volk"
-          placeholder="Welches Volk?"
+          placeholder=""
           items={bienenvoelkerListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('bienenvoelker', r.fields as Record<string, unknown>) || r.record_id,
@@ -382,7 +382,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
           value={lookupKey(fields.honigsorte) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, honigsorte: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="honigsorte" className="max-sm:h-11"><SelectValue placeholder="z. B. Raps, Linde" /></SelectTrigger>
+          <SelectTrigger id="honigsorte" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
             <SelectItem value="fruehtracht">{lookupLabel('honigernten', 'honigsorte', 'fruehtracht') ?? 'Frühtracht'}</SelectItem>
@@ -407,7 +407,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'menge_kg')}
-          placeholder="z. B. 25,5"
+          placeholder=""
           value={fields.menge_kg !== undefined ? fields.menge_kg : (computedValues['menge_kg'] ?? '')}
           onChange={e => setFields(f => ({ ...f, menge_kg: clampNumberValue(formEnhancements, 'menge_kg', e.target.value) }))}
         />
@@ -425,7 +425,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'wassergehalt')}
-          placeholder="z. B. 17,5"
+          placeholder=""
           value={fields.wassergehalt !== undefined ? fields.wassergehalt : (computedValues['wassergehalt'] ?? '')}
           onChange={e => setFields(f => ({ ...f, wassergehalt: clampNumberValue(formEnhancements, 'wassergehalt', e.target.value) }))}
         />
@@ -440,7 +440,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl_glaeser')}
-          placeholder="z. B. 40"
+          placeholder=""
           value={fields.anzahl_glaeser !== undefined ? fields.anzahl_glaeser : (computedValues['anzahl_glaeser'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl_glaeser: clampNumberValue(formEnhancements, 'anzahl_glaeser', e.target.value) }))}
         />
@@ -451,7 +451,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="charge">{labelFor('charge')}</Label>
         <Input
           id="charge"
-          placeholder="z. B. HE-2026-001"
+          placeholder=""
           value={fields.charge ?? ''}
           onChange={e => setFields(f => ({ ...f, charge: e.target.value }))}
         />
@@ -462,7 +462,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="bemerkungen">{labelFor('bemerkungen')}</Label>
         <Textarea
           id="bemerkungen"
-          placeholder="Notizen zur Ernte"
+          placeholder=""
           value={fields.bemerkungen ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkungen: e.target.value }))}
           rows={3}
@@ -474,7 +474,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="erntedatum">{labelFor('erntedatum')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="erntedatum"
-          placeholder="Wann wurde geerntet?"
+          placeholder=""
           mode="date"
           value={fields.erntedatum ?? null}
           onChange={v => setFields(f => ({ ...f, erntedatum: v ?? undefined }))}
@@ -635,7 +635,7 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -654,11 +654,11 @@ export function HonigerntenDialog({ open, onClose, onSubmit, defaultValues, reco
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

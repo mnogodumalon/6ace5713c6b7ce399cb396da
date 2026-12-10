@@ -43,10 +43,10 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/neues-volk', label: { de: 'Neues Volk', en: 'New colony' }, icon: IconHexagon, description: 'Bienenvolk mit Standort und Königin anlegen' },
-  { path: '/intents/stockarbeit-erfassen', label: { de: 'Stockarbeit erfassen', en: 'Log hive work' }, icon: IconClipboardCheck, description: 'Durchsicht, Behandlung oder Fütterung eines Volks festhalten' },
-  { path: '/intents/honigernte-erfassen', label: { de: 'Honigernte erfassen', en: 'Log harvest' }, icon: IconDroplet, description: 'Ernte eines Volks mit Menge und Sorte erfassen' },
-  { path: '/intents/honig-verkaufen', label: { de: 'Honig verkaufen', en: 'Sell honey' }, icon: IconShoppingCart, description: 'Verkauf einer Honigernte mit Käufer und Preis erfassen' },
+  { path: '/intents/neues-volk', label: { de: 'Neues Volk', en: 'New colony' }, icon: IconHexagon, description: { de: 'Bienenvolk mit Standort und Königin anlegen', en: 'Create bee colony with apiary and queen' } },
+  { path: '/intents/stockarbeit-erfassen', label: { de: 'Stockarbeit erfassen', en: 'Log hive work' }, icon: IconClipboardCheck, description: { de: 'Durchsicht, Behandlung oder Fütterung eines Volks festhalten', en: 'Record inspection, treatment or feeding of a colony' } },
+  { path: '/intents/honigernte-erfassen', label: { de: 'Honigernte erfassen', en: 'Log harvest' }, icon: IconDroplet, description: { de: 'Ernte eines Volks mit Menge und Sorte erfassen', en: 'Record a colony\'s harvest with amount and variety' } },
+  { path: '/intents/honig-verkaufen', label: { de: 'Honig verkaufen', en: 'Sell honey' }, icon: IconShoppingCart, description: { de: 'Verkauf einer Honigernte mit Käufer und Preis erfassen', en: 'Record the sale of a honey harvest with buyer and price' } },
   // </custom:intents>
 ];
 
@@ -66,5 +66,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-09T10:46:59+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

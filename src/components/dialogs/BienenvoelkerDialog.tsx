@@ -366,7 +366,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="volksname">{labelFor('volksname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="volksname"
-          placeholder="z. B. Volk 12 oder Berta"
+          placeholder=""
           value={fields.volksname ?? ''}
           onChange={e => setFields(f => ({ ...f, volksname: e.target.value }))}
           required
@@ -381,7 +381,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="standort">{labelFor('standort')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="standort"
-          placeholder="Welcher Standort?"
+          placeholder=""
           items={standorteListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('standorte', r.fields as Record<string, unknown>) || r.record_id,
@@ -403,7 +403,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
           value={lookupKey(fields.rasse) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, rasse: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="rasse" className="max-sm:h-11"><SelectValue placeholder="z. B. Carnica, Buckfast" /></SelectTrigger>
+          <SelectTrigger id="rasse" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
             <SelectItem value="carnica">{lookupLabel('bienenvoelker', 'rasse', 'carnica') ?? 'Carnica'}</SelectItem>
@@ -423,7 +423,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
           value={lookupKey(fields.beutentyp) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, beutentyp: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="beutentyp" className="max-sm:h-11"><SelectValue placeholder="z. B. Zander, Dadant" /></SelectTrigger>
+          <SelectTrigger id="beutentyp" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
             <SelectItem value="zander">{lookupLabel('bienenvoelker', 'beutentyp', 'zander') ?? 'Zander'}</SelectItem>
@@ -503,7 +503,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="einrichtungsdatum">{labelFor('einrichtungsdatum')}</Label>
         <DatePicker
           id="einrichtungsdatum"
-          placeholder="Wann wurde das Volk eingerichtet?"
+          placeholder=""
           mode="date"
           value={fields.einrichtungsdatum ?? null}
           onChange={v => setFields(f => ({ ...f, einrichtungsdatum: v ?? undefined }))}
@@ -519,7 +519,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'koenigin_baujahr')}
-          placeholder="z. B. 2024"
+          placeholder=""
           value={fields.koenigin_baujahr !== undefined ? fields.koenigin_baujahr : (computedValues['koenigin_baujahr'] ?? '')}
           onChange={e => setFields(f => ({ ...f, koenigin_baujahr: clampNumberValue(formEnhancements, 'koenigin_baujahr', e.target.value) }))}
         />
@@ -532,7 +532,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
           value={lookupKey(fields.koenigin_farbe) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, koenigin_farbe: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="koenigin_farbe" className="max-sm:h-11"><SelectValue placeholder="Welche Zeichnungsfarbe?" /></SelectTrigger>
+          <SelectTrigger id="koenigin_farbe" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
             <SelectItem value="weiss">{lookupLabel('bienenvoelker', 'koenigin_farbe', 'weiss') ?? 'Weiß (Jahre 1 und 6)'}</SelectItem>
@@ -550,7 +550,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="koenigin_herkunft">{labelFor('koenigin_herkunft')}</Label>
         <Input
           id="koenigin_herkunft"
-          placeholder="z. B. Eigene Nachzucht"
+          placeholder=""
           value={fields.koenigin_herkunft ?? ''}
           onChange={e => setFields(f => ({ ...f, koenigin_herkunft: e.target.value }))}
         />
@@ -561,7 +561,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="bemerkungen">{labelFor('bemerkungen')}</Label>
         <Textarea
           id="bemerkungen"
-          placeholder="Besonderheiten zum Volk"
+          placeholder=""
           value={fields.bemerkungen ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkungen: e.target.value }))}
           rows={3}
@@ -718,7 +718,7 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -737,11 +737,11 @@ export function BienenvoelkerDialog({ open, onClose, onSubmit, defaultValues, re
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

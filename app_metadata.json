@@ -9,7 +9,7 @@
       "controls": {
         "strasse": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/strasse",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/strasse",
           "identifier": "strasse",
           "label": "Straße",
           "type": "string",
@@ -27,7 +27,7 @@
         },
         "hausnummer": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/hausnummer",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/hausnummer",
           "identifier": "hausnummer",
           "label": "Hausnummer",
           "type": "string",
@@ -45,7 +45,7 @@
         },
         "plz": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/plz",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/plz",
           "identifier": "plz",
           "label": "Postleitzahl",
           "type": "string",
@@ -63,7 +63,7 @@
         },
         "ort": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/ort",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/ort",
           "identifier": "ort",
           "label": "Ort",
           "type": "string",
@@ -81,7 +81,7 @@
         },
         "koordinaten": {
           "kind": "geocontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/koordinaten",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/koordinaten",
           "identifier": "koordinaten",
           "label": "Standort auf der Karte",
           "type": "geo",
@@ -99,7 +99,7 @@
         },
         "kontakt_vorname": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/kontakt_vorname",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/kontakt_vorname",
           "identifier": "kontakt_vorname",
           "label": "Vorname",
           "type": "string",
@@ -117,7 +117,7 @@
         },
         "kontakt_nachname": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/kontakt_nachname",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/kontakt_nachname",
           "identifier": "kontakt_nachname",
           "label": "Nachname",
           "type": "string",
@@ -135,7 +135,7 @@
         },
         "kontakt_telefon": {
           "kind": "telcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/kontakt_telefon",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/kontakt_telefon",
           "identifier": "kontakt_telefon",
           "label": "Telefon",
           "type": "string",
@@ -153,7 +153,7 @@
         },
         "notizen": {
           "kind": "textareacontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/notizen",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/notizen",
           "identifier": "notizen",
           "label": "Notizen",
           "type": "string",
@@ -171,7 +171,7 @@
         },
         "bezeichnung": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/bezeichnung",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/controls/bezeichnung",
           "identifier": "bezeichnung",
           "label": "Bezeichnung des Standorts",
           "type": "string",
@@ -196,7 +196,7 @@
       "controls": {
         "volksname": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/volksname",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/volksname",
           "identifier": "volksname",
           "label": "Volksnummer oder Name",
           "type": "string",
@@ -214,13 +214,13 @@
         },
         "standort": {
           "kind": "applookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/standort",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/standort",
           "identifier": "standort",
           "label": "Standort",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Standorte' with the id `6ace56f8bc246ed850a9a805` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace56f8bc246ed850a9a805/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Standorte' with the id `6ace56f8bc246ed850a9a805` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace56f8bc246ed850a9a805/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": true,
           "in_list": true,
           "in_mobile_list": true,
@@ -229,12 +229,12 @@
           "in_fulltext_search": true,
           "in_expert_search": true,
           "translations": null,
-          "lookup_app": "https://test.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805",
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6ace56f8bc246ed850a9a805",
           "on_delete": null
         },
         "rasse": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/rasse",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/rasse",
           "identifier": "rasse",
           "label": "Bienenrasse",
           "type": "lookup",
@@ -298,7 +298,7 @@
         },
         "beutentyp": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/beutentyp",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/beutentyp",
           "identifier": "beutentyp",
           "label": "Beutentyp",
           "type": "lookup",
@@ -362,7 +362,7 @@
         },
         "status": {
           "kind": "lookupradiocontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/status",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/status",
           "identifier": "status",
           "label": "Status",
           "type": "lookup",
@@ -412,7 +412,7 @@
         },
         "einrichtungsdatum": {
           "kind": "datecontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/einrichtungsdatum",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/einrichtungsdatum",
           "identifier": "einrichtungsdatum",
           "label": "Datum der Einrichtung",
           "type": "date",
@@ -430,7 +430,7 @@
         },
         "koenigin_baujahr": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/koenigin_baujahr",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/koenigin_baujahr",
           "identifier": "koenigin_baujahr",
           "label": "Baujahr der Königin",
           "type": "number",
@@ -449,7 +449,7 @@
         },
         "koenigin_farbe": {
           "kind": "lookupradiocontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/koenigin_farbe",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/koenigin_farbe",
           "identifier": "koenigin_farbe",
           "label": "Zeichnungsfarbe",
           "type": "lookup",
@@ -513,7 +513,7 @@
         },
         "koenigin_herkunft": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/koenigin_herkunft",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/koenigin_herkunft",
           "identifier": "koenigin_herkunft",
           "label": "Herkunft der Königin",
           "type": "string",
@@ -531,7 +531,7 @@
         },
         "bemerkungen": {
           "kind": "textareacontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/bemerkungen",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/controls/bemerkungen",
           "identifier": "bemerkungen",
           "label": "Bemerkungen",
           "type": "string",
@@ -556,13 +556,13 @@
       "controls": {
         "volk": {
           "kind": "applookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/volk",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/volk",
           "identifier": "volk",
           "label": "Volk",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Bienenvölker' with the id `6ace56fe04d5c011158188b4` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace56fe04d5c011158188b4/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Bienenvölker' with the id `6ace56fe04d5c011158188b4` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace56fe04d5c011158188b4/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": true,
           "in_list": true,
           "in_mobile_list": true,
@@ -571,12 +571,12 @@
           "in_fulltext_search": true,
           "in_expert_search": true,
           "translations": null,
-          "lookup_app": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4",
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4",
           "on_delete": null
         },
         "datum": {
           "kind": "datetimeminutecontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/datum",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/datum",
           "identifier": "datum",
           "label": "Datum und Uhrzeit",
           "type": "date",
@@ -594,7 +594,7 @@
         },
         "art": {
           "kind": "multiplecheckboxlookupcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/art",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/art",
           "identifier": "art",
           "label": "Art der Arbeit",
           "type": "multiplelookup",
@@ -651,7 +651,7 @@
         },
         "volksstaerke": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/volksstaerke",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/volksstaerke",
           "identifier": "volksstaerke",
           "label": "Volksstärke",
           "type": "lookup",
@@ -694,7 +694,7 @@
         },
         "sanftmut": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/sanftmut",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/sanftmut",
           "identifier": "sanftmut",
           "label": "Sanftmut",
           "type": "lookup",
@@ -744,7 +744,7 @@
         },
         "brutbild": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/brutbild",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/brutbild",
           "identifier": "brutbild",
           "label": "Brutbild",
           "type": "lookup",
@@ -787,7 +787,7 @@
         },
         "weiselrichtig": {
           "kind": "boolcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/weiselrichtig",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/weiselrichtig",
           "identifier": "weiselrichtig",
           "label": "Weiselrichtig (Königin vorhanden, Stifte gesehen)",
           "type": "bool",
@@ -805,7 +805,7 @@
         },
         "varroabefall": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/varroabefall",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/varroabefall",
           "identifier": "varroabefall",
           "label": "Varroabefall (Milben pro Tag)",
           "type": "number",
@@ -824,7 +824,7 @@
         },
         "mittel": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/mittel",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/mittel",
           "identifier": "mittel",
           "label": "Medikament oder Futter",
           "type": "string",
@@ -842,7 +842,7 @@
         },
         "menge": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/menge",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/menge",
           "identifier": "menge",
           "label": "Menge",
           "type": "string",
@@ -860,7 +860,7 @@
         },
         "bemerkungen": {
           "kind": "textareacontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/bemerkungen",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace56ff8b48bed496926874/controls/bemerkungen",
           "identifier": "bemerkungen",
           "label": "Bemerkungen",
           "type": "string",
@@ -885,13 +885,13 @@
       "controls": {
         "volk": {
           "kind": "applookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/volk",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/volk",
           "identifier": "volk",
           "label": "Volk",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Bienenvölker' with the id `6ace56fe04d5c011158188b4` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace56fe04d5c011158188b4/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Bienenvölker' with the id `6ace56fe04d5c011158188b4` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace56fe04d5c011158188b4/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": true,
           "in_list": true,
           "in_mobile_list": true,
@@ -900,12 +900,12 @@
           "in_fulltext_search": true,
           "in_expert_search": true,
           "translations": null,
-          "lookup_app": "https://test.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4",
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6ace56fe04d5c011158188b4",
           "on_delete": null
         },
         "honigsorte": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/honigsorte",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/honigsorte",
           "identifier": "honigsorte",
           "label": "Honigsorte",
           "type": "lookup",
@@ -969,7 +969,7 @@
         },
         "menge_kg": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/menge_kg",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/menge_kg",
           "identifier": "menge_kg",
           "label": "Menge in kg",
           "type": "number",
@@ -988,7 +988,7 @@
         },
         "wassergehalt": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/wassergehalt",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/wassergehalt",
           "identifier": "wassergehalt",
           "label": "Wassergehalt in Prozent",
           "type": "number",
@@ -1007,7 +1007,7 @@
         },
         "anzahl_glaeser": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/anzahl_glaeser",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/anzahl_glaeser",
           "identifier": "anzahl_glaeser",
           "label": "Anzahl Gläser",
           "type": "number",
@@ -1026,7 +1026,7 @@
         },
         "charge": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/charge",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/charge",
           "identifier": "charge",
           "label": "Chargennummer",
           "type": "string",
@@ -1044,7 +1044,7 @@
         },
         "bemerkungen": {
           "kind": "textareacontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/bemerkungen",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/bemerkungen",
           "identifier": "bemerkungen",
           "label": "Bemerkungen",
           "type": "string",
@@ -1062,7 +1062,7 @@
         },
         "erntedatum": {
           "kind": "datecontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/erntedatum",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/controls/erntedatum",
           "identifier": "erntedatum",
           "label": "Erntedatum",
           "type": "date",
@@ -1087,7 +1087,7 @@
       "controls": {
         "verkaufsdatum": {
           "kind": "datecontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/verkaufsdatum",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/verkaufsdatum",
           "identifier": "verkaufsdatum",
           "label": "Verkaufsdatum",
           "type": "date",
@@ -1105,13 +1105,13 @@
         },
         "ernte": {
           "kind": "applookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/ernte",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/ernte",
           "identifier": "ernte",
           "label": "Honigernte",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Honigernten' with the id `6ace57015bc85adb469828af` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace57015bc85adb469828af/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Honigernten' with the id `6ace57015bc85adb469828af` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6ace57015bc85adb469828af/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": false,
           "in_list": true,
           "in_mobile_list": true,
@@ -1120,12 +1120,12 @@
           "in_fulltext_search": true,
           "in_expert_search": true,
           "translations": null,
-          "lookup_app": "https://test.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af",
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6ace57015bc85adb469828af",
           "on_delete": null
         },
         "kaeufer_vorname": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/kaeufer_vorname",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/kaeufer_vorname",
           "identifier": "kaeufer_vorname",
           "label": "Vorname des Käufers",
           "type": "string",
@@ -1143,7 +1143,7 @@
         },
         "kaeufer_nachname": {
           "kind": "textcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/kaeufer_nachname",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/kaeufer_nachname",
           "identifier": "kaeufer_nachname",
           "label": "Nachname des Käufers",
           "type": "string",
@@ -1161,7 +1161,7 @@
         },
         "gebindegroesse": {
           "kind": "lookupselectcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/gebindegroesse",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/gebindegroesse",
           "identifier": "gebindegroesse",
           "label": "Gebindegröße",
           "type": "lookup",
@@ -1218,7 +1218,7 @@
         },
         "anzahl": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/anzahl",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/anzahl",
           "identifier": "anzahl",
           "label": "Anzahl",
           "type": "number",
@@ -1237,7 +1237,7 @@
         },
         "menge_kg": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/menge_kg",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/menge_kg",
           "identifier": "menge_kg",
           "label": "Gesamtmenge in kg",
           "type": "number",
@@ -1256,7 +1256,7 @@
         },
         "preis_gesamt": {
           "kind": "numbercontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/preis_gesamt",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/preis_gesamt",
           "identifier": "preis_gesamt",
           "label": "Gesamtpreis in Euro",
           "type": "number",
@@ -1275,7 +1275,7 @@
         },
         "bezahlt": {
           "kind": "boolcontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/bezahlt",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/bezahlt",
           "identifier": "bezahlt",
           "label": "Bezahlt",
           "type": "bool",
@@ -1293,7 +1293,7 @@
         },
         "bemerkungen": {
           "kind": "textareacontrol",
-          "url": "https://test.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/bemerkungen",
+          "url": "https://my.living-apps.de/rest/v1/apps/6ace5702992a4200208f58dc/controls/bemerkungen",
           "identifier": "bemerkungen",
           "label": "Bemerkungen",
           "type": "string",

@@ -52,16 +52,16 @@ There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
 createRecordUrl from the service. Note the lowercase `l` in the service path.
 
 - Standorte (standorte): strasse^[string/text], hausnummer^[string/text], plz^[string/text] "Postleitzahl", ort^[string/text], koordinaten[geo] "Standort auf der Karte", kontakt_vorname[string/text] "Vorname", kontakt_nachname[string/text] "Nachname", kontakt_telefon[string/tel] "Telefon", notizen[string/textarea], bezeichnung!^[string/text] "Bezeichnung des Standorts"
-  ≡ 0 records at build time
+  ≡ 7 records at build time
   ⚙ getStandorte() · getStandorteEntry(id) · createStandorteEntry(fields) · updateStandorteEntry(id, fields) · deleteStandorteEntry(id) · queryStandorte({ filter, orderby, limit, offset, fields }) · countStandorte(filter?)
 - Bienenvölker (bienenvoelker): volksname!^[string/text] "Volksnummer oder Name", standort!^[applookup/select], rasse^[lookup/select: carnica|buckfast|dunkle_biene|ligustica|mischling|unbekannt] "Bienenrasse", beutentyp^[lookup/select: zander|dadant|deutsch_normalmass|langstroth|segeberger|sonstige], status!^[lookup/radio: aktiv|ableger|eingewintert|aufgeloest], einrichtungsdatum[date/date] "Datum der Einrichtung", koenigin_baujahr[number] "Baujahr der Königin", koenigin_farbe[lookup/radio: weiss=Weiß (Jahre 1 und 6)|gelb=Gelb (Jahre 2 und 7)|rot=Rot (Jahre 3 und 8)|gruen=Grün (Jahre 4 und 9)|blau=Blau (Jahre 5 und 0)|ungezeichnet] "Zeichnungsfarbe", koenigin_herkunft[string/text] "Herkunft der Königin", bemerkungen[string/textarea]
-  ≡ 0 records at build time
+  ≡ 6 records at build time
   ◈ rasse → choice (6 options, ChoiceGroup) · beutentyp → choice (6 options, ChoiceGroup) · status → choice (4 options, ChoiceGroup) · koenigin_farbe → choice (6 options, ChoiceGroup) · standort → record (standorte, EntitySelectStep)
   ⚙ getBienenvoelker() · getBienenvoelkerEntry(id) · createBienenvoelkerEntry(fields) · updateBienenvoelkerEntry(id, fields) · deleteBienenvoelkerEntry(id) · queryBienenvoelker({ filter, orderby, limit, offset, fields }) · countBienenvoelker(filter?)
   ✚ EnrichedBienenvoelker adds ONLY standortName — via enrichBienenvoelker(bienenvoelker, { standorteMap }), all maps required
   → standort links to app_id 6ace56f8bc246ed850a9a805
 - Stockarbeiten (stockarbeiten): volk!^[applookup/select], datum!^[date/datetimeminute] "Datum und Uhrzeit", art!^[multiplelookup/checkbox: durchsicht|behandlung|fuetterung|erweiterung|sonstiges] "Art der Arbeit", volksstaerke^[lookup/select: schwach|mittel|stark], sanftmut^[lookup/select: sehr_sanft|sanft|maessig|stechfreudig], brutbild[lookup/select: geschlossen|lueckenhaft|keine_brut], weiselrichtig[bool] "Weiselrichtig (Königin vorhanden, Stifte gesehen)", varroabefall[number] "Varroabefall (Milben pro Tag)", mittel[string/text] "Medikament oder Futter", menge[string/text], bemerkungen[string/textarea]
-  ≡ 0 records at build time
+  ≡ 6 records at build time
   · datum: A specific moment in time consisting of year, month, day, hour and minute (or `null`/`None`) The field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` (or `null`/`None`). For example: `2000-02-29T11:30`. For `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value datetime values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.
   · art: Arbitrary number of selected options out of multiple available ones. The available options are defined in the `lookup_data` attribute of this control. The field value will be a list of keys from this `lookup_data` attribute. Displayed as multiple checkbox fields in HTML pages.
   ◈ volksstaerke → choice (3 options, ChoiceGroup) · sanftmut → choice (4 options, ChoiceGroup) · brutbild → choice (3 options, ChoiceGroup) · volk → record (bienenvoelker, EntitySelectStep)
@@ -69,13 +69,13 @@ createRecordUrl from the service. Note the lowercase `l` in the service path.
   ✚ EnrichedStockarbeiten adds ONLY volkName — via enrichStockarbeiten(stockarbeiten, { bienenvoelkerMap }), all maps required
   → volk links to app_id 6ace56fe04d5c011158188b4
 - Honigernten (honigernten): volk!^[applookup/select], honigsorte!^[lookup/select: fruehtracht|raps|linde|wald|sommertracht|sonstige], menge_kg!^[number] "Menge in kg", wassergehalt^[number] "Wassergehalt in Prozent", anzahl_glaeser[number], charge[string/text] "Chargennummer", bemerkungen[string/textarea], erntedatum!^[date/date]
-  ≡ 0 records at build time
+  ≡ 6 records at build time
   ◈ honigsorte → choice (6 options, ChoiceGroup) · volk → record (bienenvoelker, EntitySelectStep)
   ⚙ getHonigernten() · getHonigerntenEntry(id) · createHonigerntenEntry(fields) · updateHonigerntenEntry(id, fields) · deleteHonigerntenEntry(id) · queryHonigernten({ filter, orderby, limit, offset, fields }) · countHonigernten(filter?)
   ✚ EnrichedHonigernten adds ONLY volkName — via enrichHonigernten(honigernten, { bienenvoelkerMap }), all maps required
   → volk links to app_id 6ace56fe04d5c011158188b4
 - Honigverkäufe (honigverkaeufe): verkaufsdatum!^[date/date], ernte^[applookup/select] "Honigernte", kaeufer_vorname^[string/text] "Vorname des Käufers", kaeufer_nachname^[string/text] "Nachname des Käufers", gebindegroesse^[lookup/select: glas_250=250 g Glas|glas_500=500 g Glas|glas_1000=1000 g Glas|eimer|sonstige], anzahl![number], menge_kg[number] "Gesamtmenge in kg", preis_gesamt![number] "Gesamtpreis in Euro", bezahlt[bool], bemerkungen[string/textarea]
-  ≡ 3 records at build time
+  ≡ 9 records at build time
   ◈ gebindegroesse → choice (5 options, ChoiceGroup) · ernte → record (honigernten, EntitySelectStep)
   ⚙ getHonigverkaeufe() · getHonigverkaeufeEntry(id) · createHonigverkaeufeEntry(fields) · updateHonigverkaeufeEntry(id, fields) · deleteHonigverkaeufeEntry(id) · queryHonigverkaeufe({ filter, orderby, limit, offset, fields }) · countHonigverkaeufe(filter?)
   ✚ EnrichedHonigverkaeufe adds ONLY ernteName — via enrichHonigverkaeufe(honigverkaeufe, { honigerntenMap }), all maps required

@@ -8,7 +8,8 @@
  * Not in the `@/lib/journey` barrel: it carries the public door, which the dashboard never loads.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { fieldRef, fieldText } from './fields';
+import { fieldRef, fieldText, refersTo } from './fields';
+import { tx } from '@/i18n';
 import type { JourneyRecord, ReadPort } from './port';
 import { displayOrder } from './displayOrder';
 import { recordIdOf, recordLabelOf } from './recordLabels';
@@ -100,20 +101,33 @@ export function usePickRecords(port: ReadPort | null, entities: string[]): Recor
 
 /** A list the page shows beside its main part, as its hook hands it to the view (08.12.2026: a view never reads
  *  through the door itself). `per`: only the records of the page's link record; `sort`: the date field to order by. */
-export interface PageListDef { entity: string; per: string | null; sort: string | null }
+export interface PageListDef {
+  entity: string; per: string | null; sort: string | null;
+  /** 0.0.679: only the records whose reference `via` points to the record the visitor picked in `on` („only this
+   *  teacher's times“) — held here, so a view that draws `.records` holds the plan's rule without knowing it */
+  by?: { via: string; on: string; label: string } | null;
+}
 export interface PageList {
   records: JourneyRecord[];
   /** a load has succeeded (empty before it means „not loaded yet“, never „nothing there“) */
   loaded: boolean;
   /** the last load failed */
   error: boolean;
+  /** the list hangs on a choice not made yet: show this sentence instead of the rows („Bitte zuerst … wählen.“) */
+  waits: string | null;
   /** a field as the visitor reads it — a reference by the name of the record it points to, never its address */
   text: (r: JourneyRecord, key: string) => string;
 }
 
 /** The lists a page shows beside its main part, read once through the page's door (one effect for all — no hook per
  *  list), each narrowed to the link record and ordered as the plan says. */
-export function usePageLists(port: ReadPort | null, linkedId: string | null, defs: ReadonlyArray<PageListDef>): Record<string, PageList> {
+export function usePageLists(port: ReadPort | null, linkedId: string | null, defs: ReadonlyArray<PageListDef>,
+  values?: Record<string, unknown> | null): Record<string, PageList> {
+  const chosenOf = (d: PageListDef): string | null => {
+    const raw = d.by ? values?.[d.by.on] : undefined;
+    return typeof raw === 'string' && raw ? (/([0-9a-f]{24})\/?$/.exec(raw)?.[1] ?? raw) : null;
+  };
+  const choices = defs.map(d => (d.by ? `${d.entity}=${chosenOf(d) ?? ''}` : '')).join('|');
   const [read, setRead] = useState<{ rows: Record<string, JourneyRecord[]>; loaded: boolean; error: boolean }>({ rows: {}, loaded: false, error: false });
   const key = defs.map(d => d.entity).join(',');
   useEffect(() => {
@@ -137,13 +151,16 @@ export function usePageLists(port: ReadPort | null, linkedId: string | null, def
     const out: Record<string, PageList> = {};
     for (const d of defs) {
       const rows = read.rows[d.entity] ?? [];
-      const mine = d.per ? rows.filter(r => fieldRef(r, d.per as string) === linkedId) : rows;
+      const own = d.per ? rows.filter(r => fieldRef(r, d.per as string) === linkedId) : rows;
+      const chosen = chosenOf(d);
+      const mine = d.by ? (chosen ? own.filter(r => refersTo(r, d.by!.via, chosen)) : []) : own;
       out[d.entity] = { records: displayOrder(mine, d.sort), loaded: read.loaded, error: read.error,
+        waits: d.by && !chosen ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', d.by.label) : null,
         text: (r, k) => readableValues(r, names)[k] ?? '' };
     }
     return out;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [read, linkedId, key]);
+  }, [read, linkedId, key, choices]);
 }
 
 const RECORD_REF = /\/records\/[a-f0-9]{24}$/i;

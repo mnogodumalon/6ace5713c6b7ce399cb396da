@@ -84,7 +84,7 @@ export interface EntrySpec {
     /** the shown record IS the one the link names (the plan's booking or capacity rule hangs on it) */
     self?: boolean;
     /** V2 on 0.0.673: only the records whose `field` holds the visitor's answer to `answer` (a choice of the entry) */
-    answers?: Array<{ field: string; answer: string }>;
+    answers?: Array<{ field: string; answer: string; ref?: boolean }>;
   } | null;
   /** the submission's secret key field (EF-50) */
   keyField: string | null;
@@ -175,6 +175,13 @@ function whenHolds(w: EntryWhen, raw: unknown): boolean {
   if (empty) return false;
   if (op === 'in') return (Array.isArray(v) ? v : [v]).some(x => w.values.includes(String(x)));
   const bound = w.values[0] ?? '';
+  // a date against a whole number is an AGE in years (the birth date „< 18“ — under 18 today)
+  if (/^\d{4}-\d{2}-\d{2}/.test(String(v)) && /^\d{1,3}$/.test(bound.trim())) {
+    const born = new Date(`${String(v).slice(0, 10)}T00:00:00`), now = new Date();
+    const age = now.getFullYear() - born.getFullYear() - (now < new Date(now.getFullYear(), born.getMonth(), born.getDate()) ? 1 : 0);
+    const d = age - Number(bound);
+    return op === 'lt' ? d < 0 : op === 'lte' ? d <= 0 : op === 'gt' ? d > 0 : d >= 0;
+  }
   const a = Number(String(v).replace(',', '.')), b = Number(bound.replace(',', '.'));
   const cmp = Number.isFinite(a) && Number.isFinite(b) ? a - b : String(v).localeCompare(bound);
   return op === 'lt' ? cmp < 0 : op === 'lte' ? cmp <= 0 : op === 'gt' ? cmp > 0 : cmp >= 0;
@@ -286,6 +293,9 @@ export interface UsePublicEntryOptions {
   steps?: string[][];
   /** A last step „Alles richtig?“ before the send (the design's `review`). */
   review?: boolean;
+  /** Always hand out `wizard`, even for one step without a review (a page hook: its view reads `wizard`
+   *  either way — one step and no review is drawn as one card, more steps or a review as a flow). */
+  stepped?: boolean;
 }
 
 /** The form in steps — the step shown, the way between them, the check of one step. */
@@ -407,7 +417,7 @@ const NO_ROWS: JourneyRecord[] = [];
 
 export interface ChildItem { id: string; values: Record<string, unknown>; rows: SummaryItem[] }
 
-export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn = NO_STEPS, review = false }: UsePublicEntryOptions): PublicEntryView {
+export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn = NO_STEPS, review = false, stepped: always = false }: UsePublicEntryOptions): PublicEntryView {
   const E = spec.entity as EntityKey;
   const S = spec.subject;
   const visitor = useVisitorKey();
@@ -450,7 +460,7 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   // the records this page may be about and the one it shows — their own section (A3)
   // the visitor's answers the shown list narrows by — one render behind the choice, like `cond` below
   const [answered, setAnswered] = useState<Record<string, string>>({});
-  const { subjects, picked, setPicked, needsPick, remembered, subject, subjectRef, waitsFor } = useEntrySubject({
+  const { subjects, picked, setPicked, needsPick, remembered, subject, subjectRef, waitsFor, narrowedAway } = useEntrySubject({
     S, records: subjectList.records, linkedId, taken, memory, STOCK, freeOf, draftKey, answers: answered });
   // stage 3: the booked period — its own section (A3): the taken periods, places per period, the waiting list
   const booking = useBookingSection({ port, E, choice: CH.find(c => c.source.kind === 'period') ?? null, records: subjectList.records, subject, subjectRef });
@@ -468,7 +478,7 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   const fields = useMemo(() => spec.fields.map(f => f.key).filter(k => shownIn(k, cond)), [spec.fields, shownIn, cond]);
   const required = useMemo(() => Object.fromEntries(spec.fields.map(f => [f.key, f.required && shownIn(f.key, cond)])), [spec.fields, shownIn, cond]);
   // the input steps: the design's, or — for a review or a second record without steps — all fields on one step
-  const stepped = stepsIn.length > 1 || review;
+  const stepped = stepsIn.length > 1 || review || always;
   const steps = useMemo(() => (stepsIn.length > 1 ? stepsIn : stepped ? [spec.fields.map(f => f.key)] : NO_STEPS), [stepsIn, stepped, spec.fields]);
   // field → its step: the form's error summary and „Ändern“ read it, the shell's draft keeps it
   const stepOf = useMemo(
@@ -681,6 +691,42 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   ], [E, spec, linkedId, visitor, items, also?.items]);
 
   // the send (A3): the plan, the fresh check, and what this page keeps once sent — the rest is usePageSend's
+  // V2 on 0.0.678: a taken value is refused at the step that asks it (the visitor filled four more steps before
+  // the send said „schon vergeben“) — from a copy read once, again fresh at the send
+  const takenFields = useMemo(() => spec.fields.filter(f => f.taken), [spec.fields]);
+  const takenRead = useMemo(() => [...new Set(takenFields.flatMap(f => [f.key, ...f.taken!.with,
+    ...(f.taken!.statusField ? [f.taken!.statusField] : [])]))], [takenFields]);
+  const [takenRows, setTakenRows] = useState<JourneyRecord[]>([]);
+  const [takenTick, setTakenTick] = useState(0);
+  useEffect(() => {
+    if (!port || takenRead.length === 0) return;
+    let live = true;
+    port.list(E, { fields: takenRead as never }).then(r => { if (live) setTakenRows(r); }, () => undefined);
+    return () => { live = false; };
+  }, [port, E, takenRead, takenTick]);
+  /** the sentence for the first of `keys` someone already has with the same `with` values — a `with` value not
+   *  given yet (asked on a later step) leaves the field to the send's fresh check */
+  const takenIn = (rows: JourneyRecord[], keys: string[]): string | null => {
+    const sent = form.payload() as Record<string, unknown>;
+    const shown = subjectRef.current;
+    const want = (k: string): unknown => (k === spec.shownRef && shown ? shown.id : sent[k]);
+    for (const f of takenFields) {
+      const t = f.taken!;
+      const mine = sent[f.key];
+      if (!keys.includes(f.key) || mine == null || mine === '' || t.with.some(k => want(k) == null || want(k) === '')) continue;
+      const hit = rows.some(r => {
+        const v = (r.fields as Record<string, unknown>);
+        if (t.statusField && t.free?.length) {
+          const st = v[t.statusField];
+          const key = st && typeof st === 'object' ? String((st as { key?: unknown }).key ?? '') : String(st ?? '');
+          if (t.free.includes(key)) return false;
+        }
+        return sameValue(v[f.key], mine) && t.with.every(k => sameValue(v[k], want(k)));
+      });
+      if (hit) return tx('„{label}“ ist schon vergeben. Bitte wähle etwas anderes.').replace('{label}', form.titleOf(f.key));
+    }
+    return null;
+  };
   const { submit, tried, setTried, renew } = usePageSend({
     port: port as JourneyPort | null, plan, draftKey, keyRef,
     entityOf: key => String(plan.find(st => st.key === key)?.entity ?? E),
@@ -753,26 +799,13 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
       if (port) {
         // V2 on 0.0.675: a value someone already has (the same time with the same teacher) is refused BEFORE the
         // send — the guard tool removed the later booking only after „Danke, gebucht“
-        const sent = form.payload() as Record<string, unknown>;
-        for (const f of spec.fields) {
-          const t = f.taken;
-          const mine = sent[f.key];
-          if (!t || mine == null || mine === '') continue;
-          const want = (k: string): unknown => (k === spec.shownRef && shown ? shown.id : sent[k]);
-          const rows = await port.list(E, { fields: [f.key, ...t.with, ...(t.statusField ? [t.statusField] : [])] as never });
-          const hit = rows.some(r => {
-            const v = (r.fields as Record<string, unknown>);
-            if (t.statusField && t.free?.length) {
-              const st = v[t.statusField];
-              const key = st && typeof st === 'object' ? String((st as { key?: unknown }).key ?? '') : String(st ?? '');
-              if (t.free.includes(key)) return false;
-            }
-            return sameValue(v[f.key], mine) && t.with.every(k => sameValue(v[k], want(k)));
-          });
-          if (hit) {
-            // said where the send was pressed (the review's error), like a slot taken meanwhile — „Ändern“ leads back
-            return tx('„{label}“ ist schon vergeben. Bitte wähle etwas anderes.').replace('{label}', form.titleOf(f.key));
-          }
+        if (takenFields.length) {
+          // read fresh — the step's copy may be older than another visitor's send
+          const rows = await port.list(E, { fields: takenRead as never });
+          setTakenRows(rows);
+          // said where the send was pressed (the review's error), like a slot taken meanwhile — „Ändern“ leads back
+          const said = takenIn(rows, spec.fields.map(f => f.key));
+          if (said) return said;
         }
       }
       for (const f of spec.fields) {
@@ -797,9 +830,15 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   });
 
 
-  const pickMissing = tx('Bitte wähle zuerst aus, worauf sich dein Eintrag bezieht.');
+  // the record the entry is about, named by its field („Bitte wähle zuerst „Lehrkraft“.“) — V2 on 0.0.681: the
+  // generic „worauf sich dein Eintrag bezieht“ told the visitor nothing
+  const pickMissing = spec.shownRef ? tx('Bitte wähle zuerst „{label}“.').replace('{label}', form.titleOf(spec.shownRef))
+    : tx('Bitte wähle zuerst aus, worauf sich dein Eintrag bezieht.');
   // the shown list waits for an answer: the visitor reads which one, at the choice and at a stopped send
-  const subjectNote = waitsFor ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', form.titleOf(waitsFor)) : null;
+  const narrowedBy = (S?.answers ?? [])[0]?.answer;
+  const subjectNote = waitsFor ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', form.titleOf(waitsFor))
+    : narrowedAway && narrowedBy ? tx('Zu dieser Auswahl bei „{label}“ gibt es gerade nichts. Bitte wähle etwas anderes.').replace('{label}', form.titleOf(narrowedBy))
+      : null;
   // the input steps of the wizard: the record created first, the main record's steps, the children
   const kinds = useMemo<Array<'parent' | 'main' | 'children' | 'also'>>(
     () => [...(P ? ['parent' as const] : []), ...steps.map(() => 'main' as const), ...(C ? ['children' as const] : []),
@@ -844,6 +883,8 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
     if (n === pickStep && S && !subjectRef.current) { setTried(true); return subjectNote ?? pickMissing; }
     const outside = outOfWindow(keys.filter(k => fields.includes(k)));
     if (outside) return outside;
+    const taken = takenIn(takenRows, keys.filter(k => fields.includes(k)));
+    if (taken) return taken;
     if (B && !B.waitlist && (keys.includes(B.from) || keys.includes(B.to)) && periodTaken()) return tx('Diese Zeit ist schon belegt. Bitte wähle eine andere.');
     return true;
   };
@@ -886,6 +927,8 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
 
   const another = useCallback(() => {
     renew();
+    // what was just sent is taken now — the step's copy is read again
+    setTakenTick(n => n + 1);
     form.reset();
     parentForm.reset();
     childForm.reset();
@@ -896,6 +939,8 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
     clearJourneyDraft(draftKey);
     writeSent(storeKey, null);
     setMemory(null);
+    // V2 on 0.0.681: the last entry's teacher stayed chosen while its instrument was gone
+    setPicked(null);
     setStep(1);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [submit, form, storeKey, draftKey]);
@@ -924,7 +969,7 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
         : kidOn && kidOcc.loading && !kidOcc.loaded ? 'loading'
         : S && subjectList.error && !subjectList.loaded ? 'error'
           : remembered ? 'done'
-            : S && subjects.length === 0 && !waitsFor ? 'empty' : 'form';
+            : S && subjects.length === 0 && !waitsFor && !narrowedAway ? 'empty' : 'form';
 
   // F3 (`uncertain` of the view): a counting list (taken slots, places, occupancy) could not be read whole —
   // the sentence to show instead of the form; null while the page can count

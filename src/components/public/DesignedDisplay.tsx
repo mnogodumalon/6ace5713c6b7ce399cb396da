@@ -11,21 +11,32 @@ import { tx } from '@/i18n';
 import type { DisplayDesign } from '@/config/designs';
 import { displayOrder } from '@/lib/journey/displayOrder';
 import { useRefNames } from '@/lib/journey/refNames';
-import { fieldRef, fieldText } from '@/lib/journey/fields';
+import { fieldRef, fieldText, refersTo } from '@/lib/journey/fields';
 import type { JourneyRecord, ReadPort } from '@/lib/journey/port';
 import { labelOf, type EntityKey } from '@/lib/journey/rules';
 import { useLiveList } from '@/lib/journey/useLiveList';
 import { PublicCard } from '@/components/PublicShell';
 
-interface WithPort { base?: { port: ReadPort | null; linkedId?: string | null } }
+interface WithPort {
+  base?: { port: ReadPort | null; linkedId?: string | null };
+  entry?: { form?: { values: Record<string, unknown> }; spec?: { shownRef?: string | null }; subject?: { id: string } | null } | null;
+}
 
 export function DesignedDisplay({ page, design, entity, inline = false }: { page: WithPort; design: DisplayDesign; entity: string; inline?: boolean }) {
   const E = entity as EntityKey;
   const list = useLiveList(page.base?.port ?? null, E, { enabled: Boolean(page.base?.port) });
   // on a page opened for ONE record of its link the block shows what belongs to that record (`design.per`)
   const linkedId = page.base?.linkedId ?? null;
-  const records = useMemo(() => displayOrder(design.per ? list.records.filter(r => fieldRef(r, design.per as string) === linkedId) : list.records, design.sort),
-    [list.records, design.sort, design.per, linkedId]);
+  // narrowed by the visitor's choice (`design.by`): only the rows of the chosen record; none before the choice
+  const raw = !design.by ? undefined
+    : page.entry?.spec?.shownRef === design.by.on && page.entry?.subject ? page.entry.subject.id   // the chosen record itself
+      : page.entry?.form?.values?.[design.by.on];
+  const chosen = typeof raw === 'string' && raw ? (/([0-9a-f]{24})\/?$/.exec(raw)?.[1] ?? raw) : null;
+  const records = useMemo(() => {
+    const mine = design.per ? list.records.filter(r => fieldRef(r, design.per as string) === linkedId) : list.records;
+    return displayOrder(design.by ? (chosen ? mine.filter(r => refersTo(r, design.by!.via, chosen)) : []) : mine, design.sort);
+  }, [list.records, design.sort, design.per, design.by, linkedId, chosen]);
+  const waitsFor = design.by && !chosen ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', design.by.label) : null;
   const details = design.details.filter(k => k !== design.title);
   const names = useRefNames(page.base?.port ?? null, design.refs);
   // a reference column reads as the NAME of its record, never as an id or address
@@ -40,6 +51,7 @@ export function DesignedDisplay({ page, design, entity, inline = false }: { page
         <h2 className="text-lg font-semibold tracking-tight">{design.heading}</h2>
         {waiting ? <p className="text-sm text-muted-foreground" data-display-state="loading">{tx('Wird geladen …')}</p>
           : list.error && !list.loaded ? <p className="text-sm text-muted-foreground" role="alert" data-display-state="error">{tx('Das konnte gerade nicht geladen werden.')}</p>
+            : waitsFor ? <p className="text-sm text-muted-foreground" data-display-state="waits">{waitsFor}</p>
             : records.length === 0 ? <p className="text-sm text-muted-foreground" data-display-state="empty">{design.empty || tx('Hier gibt es noch nichts zu sehen.')}</p>
               : (
                 <ul className={design.view === 'cards' ? 'grid gap-3 sm:grid-cols-2' : 'flex flex-col divide-y divide-border'}>

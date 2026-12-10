@@ -13,16 +13,54 @@
 // plan IS the Schreibliste — there is no way to spell a write outside it.
 
 import { INTENTS } from '@/config/intents';
-export const SYSTEM_ASSIGNED: Record<string, string[]> = {};
+export const SYSTEM_ASSIGNED: Record<string, string[]> = {
+  "honigverkaeufe": [
+    "menge_kg"
+  ]
+};
 
-export const PLAN_SENTENCES: Record<string, string[]> = {};
+export const PLAN_SENTENCES: Record<string, string[]> = {
+  "stockarbeit-erfassen": [
+    "Legt an: stockarbeiten",
+    "Automatisch: datum (aktueller Zeitpunkt, automatisch)"
+  ],
+  "honigernte-erfassen": [
+    "Legt an: honigernten",
+    "Automatisch: erntedatum (heutiges Datum, automatisch)"
+  ],
+  "honigverkauf-erfassen": [
+    "Legt an: honigverkaeufe",
+    "Automatisch: verkaufsdatum (heutiges Datum, automatisch)"
+  ]
+};
 
-export const PLAN_SUMMARY = "";
+export const PLAN_SUMMARY = "Der Imkerei Manager verwaltet Ihre Bienenvölker an ihren Standorten, die Arbeiten an den Völkern, die Honigernten und den Verkauf des Honigs an Käufer.";
 
 /** entity → the plan's noun („Frage“ / „Fragen“). A review row or a plan step
  *  names ONE record, so it reads the singular (J-6, 03.11.2026: „Auswertungen:
  *  Sommerfest“ for one record); the app label is the list's plural. */
-export const NOUNS: Record<string, { one: string; many: string }> = {};
+export const NOUNS: Record<string, { one: string; many: string }> = {
+  "standorte": {
+    "one": "Standort",
+    "many": "Standorte"
+  },
+  "honigernten": {
+    "one": "Honigernte",
+    "many": "Honigernten"
+  },
+  "bienenvoelker": {
+    "one": "Bienenvolk",
+    "many": "Bienenvölker"
+  },
+  "stockarbeiten": {
+    "one": "Stockarbeit",
+    "many": "Stockarbeiten"
+  },
+  "honigverkaeufe": {
+    "one": "Honigverkauf",
+    "many": "Honigverkäufe"
+  }
+};
 
 export function nounOne(entity: string, fallback: string): string {
   return NOUNS[entity]?.one || fallback;
@@ -37,7 +75,17 @@ export function countOf(entity: string, n: number, many: string): string {
 
 /** slug → the lists a flow writes (the plan's Schreibliste). The nav leaves a
  *  flow out for a user who may not write one of them (lib/permissions.ts). */
-export const FLOW_ENTITIES: Record<string, string[]> = {};
+export const FLOW_ENTITIES: Record<string, string[]> = {
+  "stockarbeit-erfassen": [
+    "stockarbeiten"
+  ],
+  "honigernte-erfassen": [
+    "honigernten"
+  ],
+  "honigverkauf-erfassen": [
+    "honigverkaeufe"
+  ]
+};
 
 /** A field an UPDATE flow writes, and the value it fixes (if it does). */
 export interface FlowOwner { slug: string; value?: string }

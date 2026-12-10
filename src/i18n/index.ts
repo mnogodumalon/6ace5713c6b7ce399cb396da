@@ -1959,7 +1959,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
     }
   },
   "en": {
-    "appgroup": "Apiary Manager",
+    "appgroup": "Beekeeping Manager",
     "apps": {
       "standorte": {
         "name": "Locations",
@@ -1995,9 +1995,9 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         },
         "lookups": {
           "rasse": {
-            "carnica": "Carnica",
+            "carnica": "Carniolan",
             "buckfast": "Buckfast",
-            "dunkle_biene": "Dark Bee",
+            "dunkle_biene": "European Dark Bee",
             "ligustica": "Ligustica",
             "mischling": "Hybrid",
             "unbekannt": "Unknown"
@@ -2012,16 +2012,16 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           },
           "status": {
             "aktiv": "Active",
-            "ableger": "Nuc",
+            "ableger": "Nucleus",
             "eingewintert": "Overwintered",
             "aufgeloest": "Dissolved"
           },
           "koenigin_farbe": {
-            "weiss": "White (years 1 and 6)",
-            "gelb": "Yellow (years 2 and 7)",
-            "rot": "Red (years 3 and 8)",
-            "gruen": "Green (years 4 and 9)",
-            "blau": "Blue (years 5 and 0)",
+            "weiss": "White (Years 1 and 6)",
+            "gelb": "Yellow (Years 2 and 7)",
+            "rot": "Red (Years 3 and 8)",
+            "gruen": "Green (Years 4 and 9)",
+            "blau": "Blue (Years 5 and 0)",
             "ungezeichnet": "Unmarked"
           }
         }
@@ -2036,8 +2036,8 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "volksstaerke": "Colony Strength",
           "sanftmut": "Gentleness",
           "brutbild": "Brood Pattern",
-          "weiselrichtig": "Queenright (queen present, eggs seen)",
-          "varroabefall": "Varroa Infestation (mites per day)",
+          "weiselrichtig": "Queenright (Queen Present, Eggs Seen)",
+          "varroabefall": "Varroa Infestation (Mites per Day)",
           "mittel": "Medication or Feed",
           "menge": "Amount",
           "bemerkungen": "Remarks"
@@ -2103,7 +2103,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "gebindegroesse": "Container Size",
           "anzahl": "Quantity",
           "menge_kg": "Total Amount in kg",
-          "preis_gesamt": "Total Price in Euros",
+          "preis_gesamt": "Total Price in Euro",
           "bezahlt": "Paid",
           "bemerkungen": "Remarks"
         },

@@ -392,7 +392,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="strasse">{labelFor('strasse')}</Label>
         <Input
           id="strasse"
-          placeholder="z. B. Lindenweg"
+          placeholder=""
           value={fields.strasse ?? ''}
           onChange={e => onAddressFieldChange("strasse", e.target.value)}
         />
@@ -403,7 +403,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="hausnummer">{labelFor('hausnummer')}</Label>
         <Input
           id="hausnummer"
-          placeholder="z. B. 12a"
+          placeholder=""
           value={fields.hausnummer ?? ''}
           onChange={e => onAddressFieldChange("hausnummer", e.target.value)}
         />
@@ -414,7 +414,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="plz">{labelFor('plz')}</Label>
         <Input
           id="plz"
-          placeholder="z. B. 79098"
+          placeholder=""
           value={fields.plz ?? ''}
           onChange={e => onAddressFieldChange("plz", e.target.value)}
         />
@@ -425,7 +425,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="ort">{labelFor('ort')}</Label>
         <Input
           id="ort"
-          placeholder="z. B. Freiburg"
+          placeholder=""
           value={fields.ort ?? ''}
           onChange={e => onAddressFieldChange("ort", e.target.value)}
         />
@@ -494,7 +494,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="kontakt_vorname">{labelFor('kontakt_vorname')}</Label>
         <Input
           id="kontakt_vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.kontakt_vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, kontakt_vorname: e.target.value }))}
         />
@@ -505,7 +505,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="kontakt_nachname">{labelFor('kontakt_nachname')}</Label>
         <Input
           id="kontakt_nachname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.kontakt_nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, kontakt_nachname: e.target.value }))}
         />
@@ -529,7 +529,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="notizen">{labelFor('notizen')}</Label>
         <Textarea
           id="notizen"
-          placeholder="Zufahrt, Besonderheiten, Hinweise"
+          placeholder=""
           value={fields.notizen ?? ''}
           onChange={e => setFields(f => ({ ...f, notizen: e.target.value }))}
           rows={3}
@@ -541,7 +541,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="bezeichnung">{labelFor('bezeichnung')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="bezeichnung"
-          placeholder="z. B. Waldrand Süd"
+          placeholder=""
           value={fields.bezeichnung ?? ''}
           onChange={e => setFields(f => ({ ...f, bezeichnung: e.target.value }))}
           required
@@ -701,7 +701,7 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -720,11 +720,11 @@ export function StandorteDialog({ open, onClose, onSubmit, defaultValues, record
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

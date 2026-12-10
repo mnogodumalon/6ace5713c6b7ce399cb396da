@@ -120,7 +120,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
     setCreateHonigerntenOpen(true);
   }
   // Fields the plan assigns to a tool (empty without a plan).
-  const SYSTEM_ASSIGNED: string[] = [];
+  const SYSTEM_ASSIGNED: string[] = ["menge_kg"];
   const PLAN_CREATE_PRESETS: Partial<CreateHonigverkaeufe> = {};
   const [showErrors, setShowErrors] = useState(false);
   const REQUIRED_FIELDS = ['verkaufsdatum', 'anzahl', 'preis_gesamt'] as const;
@@ -356,7 +356,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="verkaufsdatum">{labelFor('verkaufsdatum')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="verkaufsdatum"
-          placeholder="Wann war der Verkauf?"
+          placeholder=""
           mode="date"
           value={fields.verkaufsdatum ?? null}
           onChange={v => setFields(f => ({ ...f, verkaufsdatum: v ?? undefined }))}
@@ -372,7 +372,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="ernte">{labelFor('ernte')}</Label>
         <Combobox
           id="ernte"
-          placeholder="Welche Honigernte?"
+          placeholder=""
           items={honigerntenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('honigernten', r.fields as Record<string, unknown>) || r.record_id,
@@ -389,7 +389,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="kaeufer_vorname">{labelFor('kaeufer_vorname')}</Label>
         <Input
           id="kaeufer_vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.kaeufer_vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, kaeufer_vorname: e.target.value }))}
         />
@@ -400,7 +400,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="kaeufer_nachname">{labelFor('kaeufer_nachname')}</Label>
         <Input
           id="kaeufer_nachname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.kaeufer_nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, kaeufer_nachname: e.target.value }))}
         />
@@ -487,7 +487,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl')}
-          placeholder="z. B. 12"
+          placeholder=""
           value={fields.anzahl !== undefined ? fields.anzahl : (computedValues['anzahl'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl: clampNumberValue(formEnhancements, 'anzahl', e.target.value) }))}
         />
@@ -505,7 +505,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'menge_kg')}
-          placeholder="z. B. 6"
+          placeholder=""
           value={fields.menge_kg !== undefined ? fields.menge_kg : (computedValues['menge_kg'] ?? '')}
           onChange={e => setFields(f => ({ ...f, menge_kg: clampNumberValue(formEnhancements, 'menge_kg', e.target.value) }))}
         />
@@ -520,7 +520,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'preis_gesamt')}
-          placeholder="z. B. 96"
+          placeholder=""
           value={fields.preis_gesamt !== undefined ? fields.preis_gesamt : (computedValues['preis_gesamt'] ?? '')}
           onChange={e => setFields(f => ({ ...f, preis_gesamt: clampNumberValue(formEnhancements, 'preis_gesamt', e.target.value) }))}
         />
@@ -547,7 +547,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="bemerkungen">{labelFor('bemerkungen')}</Label>
         <Textarea
           id="bemerkungen"
-          placeholder="Notizen zum Verkauf"
+          placeholder=""
           value={fields.bemerkungen ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkungen: e.target.value }))}
           rows={3}
@@ -704,7 +704,7 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -723,11 +723,11 @@ export function HonigverkaeufeDialog({ open, onClose, onSubmit, defaultValues, r
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

@@ -362,7 +362,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="volk">{labelFor('volk')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="volk"
-          placeholder="Welches Volk?"
+          placeholder=""
           items={bienenvoelkerListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('bienenvoelker', r.fields as Record<string, unknown>) || r.record_id,
@@ -382,7 +382,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="datum">{labelFor('datum')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="datum"
-          placeholder="Wann war die Arbeit?"
+          placeholder=""
           mode="datetime"
           value={fields.datum ?? null}
           onChange={v => setFields(f => ({ ...f, datum: v ?? undefined }))}
@@ -646,7 +646,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'varroabefall')}
-          placeholder="z. B. 5"
+          placeholder=""
           value={fields.varroabefall !== undefined ? fields.varroabefall : (computedValues['varroabefall'] ?? '')}
           onChange={e => setFields(f => ({ ...f, varroabefall: clampNumberValue(formEnhancements, 'varroabefall', e.target.value) }))}
         />
@@ -657,7 +657,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="mittel">{labelFor('mittel')}</Label>
         <Input
           id="mittel"
-          placeholder="z. B. Ameisensäure"
+          placeholder=""
           value={fields.mittel ?? ''}
           onChange={e => setFields(f => ({ ...f, mittel: e.target.value }))}
         />
@@ -668,7 +668,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="menge">{labelFor('menge')}</Label>
         <Input
           id="menge"
-          placeholder="z. B. 2 Liter"
+          placeholder=""
           value={fields.menge ?? ''}
           onChange={e => setFields(f => ({ ...f, menge: e.target.value }))}
         />
@@ -679,7 +679,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="bemerkungen">{labelFor('bemerkungen')}</Label>
         <Textarea
           id="bemerkungen"
-          placeholder="Was ist aufgefallen?"
+          placeholder=""
           value={fields.bemerkungen ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkungen: e.target.value }))}
           rows={3}
@@ -836,7 +836,7 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -855,11 +855,11 @@ export function StockarbeitenDialog({ open, onClose, onSubmit, defaultValues, re
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

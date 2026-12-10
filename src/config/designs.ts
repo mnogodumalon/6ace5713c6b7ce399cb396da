@@ -126,6 +126,9 @@ export interface DisplayDesign {
   refs?: Record<string, { entity: string; title: string }>;
   /** on a page opened for ONE record of its link: the list's reference to that record — only its rows are shown */
   per?: string;
+  /** narrowed by the visitor's choice (`answer:` in the plan): the list's reference `via` must name the record chosen
+   *  in the entry's field `on` (`label` its name) — before the choice the block waits and says so */
+  by?: { via: string; on: string; label: string };
 }
 
 /** slug → the page's display lists, in the plan's order. Empty when no page has one. */
