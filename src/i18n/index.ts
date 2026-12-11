@@ -1959,7 +1959,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
     }
   },
   "en": {
-    "appgroup": "Beekeeping Manager",
+    "appgroup": "Apiary Manager",
     "apps": {
       "standorte": {
         "name": "Locations",
@@ -1987,7 +1987,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "rasse": "Bee Breed",
           "beutentyp": "Hive Type",
           "status": "Status",
-          "einrichtungsdatum": "Setup Date",
+          "einrichtungsdatum": "Date Established",
           "koenigin_baujahr": "Queen Birth Year",
           "koenigin_farbe": "Marking Color",
           "koenigin_herkunft": "Queen Origin",
@@ -1995,9 +1995,9 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         },
         "lookups": {
           "rasse": {
-            "carnica": "Carniolan",
+            "carnica": "Carnica",
             "buckfast": "Buckfast",
-            "dunkle_biene": "European Dark Bee",
+            "dunkle_biene": "Dark Bee",
             "ligustica": "Ligustica",
             "mischling": "Hybrid",
             "unbekannt": "Unknown"
@@ -2012,16 +2012,16 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           },
           "status": {
             "aktiv": "Active",
-            "ableger": "Nucleus",
-            "eingewintert": "Overwintered",
+            "ableger": "Nuc",
+            "eingewintert": "Wintered",
             "aufgeloest": "Dissolved"
           },
           "koenigin_farbe": {
-            "weiss": "White (Years 1 and 6)",
-            "gelb": "Yellow (Years 2 and 7)",
-            "rot": "Red (Years 3 and 8)",
-            "gruen": "Green (Years 4 and 9)",
-            "blau": "Blue (Years 5 and 0)",
+            "weiss": "White (years 1 and 6)",
+            "gelb": "Yellow (years 2 and 7)",
+            "rot": "Red (years 3 and 8)",
+            "gruen": "Green (years 4 and 9)",
+            "blau": "Blue (years 5 and 0)",
             "ungezeichnet": "Unmarked"
           }
         }
@@ -2036,8 +2036,8 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "volksstaerke": "Colony Strength",
           "sanftmut": "Gentleness",
           "brutbild": "Brood Pattern",
-          "weiselrichtig": "Queenright (Queen Present, Eggs Seen)",
-          "varroabefall": "Varroa Infestation (Mites per Day)",
+          "weiselrichtig": "Queenright (queen present, eggs seen)",
+          "varroabefall": "Varroa Infestation (mites per day)",
           "mittel": "Medication or Feed",
           "menge": "Amount",
           "bemerkungen": "Remarks"

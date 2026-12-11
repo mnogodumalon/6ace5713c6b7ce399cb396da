@@ -1,7 +1,7 @@
 import '@/lib/sentry';
 import '@/lib/stale-bundle';
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { locale, onLocaleChange, syncProfileLocale, t } from '@/i18n';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBusProvider } from '@/components/ErrorBus';
@@ -21,10 +21,9 @@ const AppMap = lazy(() => import('@/pages/AppMap'));
 // Workbench sections (PLAN C2, O6): ReWe page widget + la-dock, the Klar elements come from the embeds.
 const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
-const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
-const IntentNeuesVolkPage = lazy(() => import('@/pages/intents/NeuesVolkPage'));
 import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentNeuesVolkPage = lazy(() => import('@/pages/intents/NeuesVolkPage'));
 const IntentStockarbeitErfassenPage = lazy(() => import('@/pages/intents/StockarbeitErfassenPage'));
 const IntentHonigernteErfassenPage = lazy(() => import('@/pages/intents/HonigernteErfassenPage'));
 const IntentHonigVerkaufenPage = lazy(() => import('@/pages/intents/HonigVerkaufenPage'));
@@ -121,7 +120,8 @@ export default function App() {
                 <Route path="werkzeuge/:appId/:identifier/:tab" element={<ToolsPage />} />
                 <Route path="dateien" element={<FilesPage />} />
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
-                <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
+                {/* the list page only led to the admin page; old links land there */}
+                <Route path="oeffentliche-seiten" element={<Navigate to="/verwaltung/oeffentliche-seiten" replace />} />
                 {/* <custom:routes> */}
                 <Route path="intents/neues-volk" element={<Suspense fallback={<DashboardSkeleton />}><IntentNeuesVolkPage /></Suspense>} />
                 <Route path="intents/stockarbeit-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentStockarbeitErfassenPage /></Suspense>} />
