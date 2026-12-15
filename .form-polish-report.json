@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Standorte": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten eines Standorts ohne numerische Felder, daher keine Formeln oder Standardwerte."
+    },
+    "Bienenvölker": {
+      "placeholders_set": 9,
+      "defaults_keys": [
+        "status",
+        "einrichtungsdatum",
+        "koenigin_baujahr"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da nur Stammdaten ohne numerische Berechnungskette vorliegen."
+    },
+    "Stockarbeiten": {
+      "placeholders_set": 6,
+      "defaults_keys": [
+        "datum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es kein Datumspaar und keine Preis- oder Mengenkette gibt; das Baujahr der Königin ist keine Rechengröße."
+    },
+    "Honigernten": {
+      "placeholders_set": 8,
+      "defaults_keys": [
+        "erntedatum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da Gläserzahl nicht eindeutig aus der Menge folgt (Glasgröße unbekannt) und über applookup nur das Baujahr der Königin erreichbar ist."
+    },
+    "Honigverkäufe": {
+      "placeholders_set": 8,
+      "defaults_keys": [
+        "verkaufsdatum",
+        "anzahl"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da der Gesamtpreis kein Preis-Feld über applookup hat und die Menge von der Gebindegröße abhängt (Fallunterscheidung)."
+    }
+  }
+}

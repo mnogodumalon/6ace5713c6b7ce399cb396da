@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Aktive Völker": "Active colonies",
+      "Alle aktiven Völker sind gut betreut.": "All active colonies are well looked after.",
+      "Alle aktiven Völker wurden in den letzten zwei Wochen durchgesehen.": "All active colonies were inspected within the last two weeks.",
+      "Alles bezahlt.": "All paid.",
+      "Als bezahlt markieren": "Mark as paid",
+      "Bezahlt": "Paid",
+      "Durchsicht": "Inspection",
+      "Durchsicht fällig": "Inspection due",
+      "Ernte {0}": "Harvest {0}",
+      "Erntemenge": "Harvest quantity",
+      "Honigernte nach Sorte": "Honey harvest by variety",
+      "Neues Volk": "New colony",
+      "Noch keine Durchsicht": "No inspection yet",
+      "Offene Zahlungen": "Outstanding payments",
+      "Seit {0} Tagen": "For {0} days",
+      "Sorte": "Variety",
+      "Stockarbeit erfassen": "Record hive work",
+      "Verkauf als bezahlt markiert": "Sale marked as paid",
+      "Verkauf erfassen": "Record sale",
+      "{0} verschoben": "{0} postponed",
+      "{0} — Durchsicht ist überfällig.": "{0} — inspection is overdue."
+    }
+  },
+  "v": 1
+}
